@@ -1,4 +1,7 @@
 const questions = [
+  
+  
+  
   {
     question: "Qual atributo é usado para definir um texto alternativo em uma imagem, caso ela não carregue?",
     answers: [
@@ -194,11 +197,28 @@ function selectAnswer(e) {
   });
   nextButton.style.display = "block";
 }
-
 function showScore() {
   resetState();
-  questionElement.innerHTML = `Você acertou ${score} de ${questions.length}!`;
-  nextButton.innerHTML = "Play Again";
+
+  const totalQuestions = questions.length;
+  const percentage = (score / totalQuestions) * 100;
+  let message = "";
+
+  if (percentage >= 80) {
+    message = "Excelente!";
+  } else if (percentage >= 50) {
+    message = "Bom desempenho!";
+  } else {
+    message = "Precisa melhorar.";
+  }
+
+ questionElement.innerHTML = `
+  ${playerName}, você acertou ${score} de ${totalQuestions}!<br>
+  Porcentagem de acerto: ${percentage.toFixed(1)}%<br>
+  ${message}
+`;
+
+  nextButton.innerHTML = "Jogar novamente";
   nextButton.style.display = "block";
 }
 
@@ -218,5 +238,7 @@ nextButton.addEventListener("click", () => {
     startQuiz();
   }
 });
+
+let playerName = localStorage.getItem("playerName") || "Jogador";
 
 startQuiz();

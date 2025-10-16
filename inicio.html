@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Início do Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+
+
+  <div class="start-screen">
+    <h1>Bem-vindo ao Quiz!</h1>
+    <label for="playerName">Digite seu nome:</label><br/>
+    <input type="text" id="playerName" placeholder="Seu nome" required />
+    <button id="startButton">Iniciar Quiz</button>
+  </div>
+
+  
+
+  <div id="grafico-container" style="max-width: 600px; margin: 30px auto;">
+  <canvas id="graficoQuiz"></canvas>
+</div>
+
+
+
+  <script>
+    document.getElementById("startButton").addEventListener("click", function () {
+      const name = document.getElementById("playerName").value.trim();
+
+      if (name === "") {
+        alert("Por favor, digite seu nome antes de começar.");
+        return;
+      }
+
+      // Salva o nome no localStorage
+      localStorage.setItem("playerName", name);
+
+      // Redireciona para a página do quiz
+      window.location.href = "index.html";
+      
+    });
+    
+    <canvas id="graficoQuiz" width="400" height="200"></canvas>
+
+  </script>
+</body>
+</html>
